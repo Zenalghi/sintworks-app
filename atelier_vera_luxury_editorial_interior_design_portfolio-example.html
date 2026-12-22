@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Vera — Luxury Editorial Interior Design & Architecture</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#FAF8F5',
+            stone: '#F2EFE9',
+            espresso: '#1C1917',
+            obsidian: '#151311',
+            bronze: '#8C7355',
+            muted: '#6B655E',
+            hairline: '#E2DDD5',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: #8C7355;
+      color: #FAF8F5;
+    }
+
+    /* Animated Hairline Underline Link */
+    .nav-link {
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background-color: currentColor;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Slider Ken Burns & Crossfade */
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.1s ease;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .hero-slide img {
+      transform: scale(1.07);
+      transition: transform 7.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-slide.active img {
+      transform: scale(1);
+    }
+
+    /* Progress Bar Animation */
+    @keyframes slideProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .progress-active {
+      animation: slideProgress 6.5s linear forwards;
+    }
+
+    /* Custom Minimal Range Slider */
+    input[type="range"].editorial-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 1px;
+      background: #1C1917;
+      outline: none;
+    }
+    input[type="range"].editorial-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      background: #8C7355;
+      border: 1px solid #1C1917;
+      border-radius: 0px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    input[type="range"].editorial-range::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+    input[type="range"].editorial-range::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      background: #8C7355;
+      border: 1px solid #1C1917;
+      border-radius: 0px;
+      cursor: pointer;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal Transitions */
+    .modal-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-panel {
+      transform: translateY(20px);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. STICKY FROSTED NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 text-white border-b border-transparent">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12 h-20 md:h-24 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#home" class="font-serif text-xl md:text-2xl tracking-[0.22em] font-normal uppercase whitespace-nowrap">
+        Atelier Vera
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center space-x-10 text-[11px] uppercase tracking-[0.18em] font-light">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#process" class="nav-link">Process</a>
+        <a href="#why-us" class="nav-link">Why Us</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden lg:flex items-center">
+        <button onclick="openConsultModal()" class="px-6 py-2.5 border border-current text-[11px] uppercase tracking-[0.18em] rounded-none transition-all duration-300 hover:bg-bronze hover:border-bronze hover:text-white">
+          Konsultasi Gratis
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileToggle" aria-label="Buka Menu" class="lg:hidden p-2 focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
+          <path stroke-linecap="square" d="M3 7h18M3 17h18"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Slide-Down Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden bg-linen text-espresso border-b border-hairline">
+      <div class="px-6 py-8 flex flex-col space-y-5 text-xs uppercase tracking-[0.2em]">
+        <a href="#home" class="mobile-link py-1 border-b border-hairline/70">Home</a>
+        <a href="#about" class="mobile-link py-1 border-b border-hairline/70">About</a>
+        <a href="#projects" class="mobile-link py-1 border-b border-hairline/70">Projects</a>
+        <a href="#process" class="mobile-link py-1 border-b border-hairline/70">Process</a>
+        <a href="#why-us" class="mobile-link py-1 border-b border-hairline/70">Why Us</a>
+        <a href="#contact" class="mobile-link py-1 border-b border-hairline/70">Contact</a>
+        <button onclick="openConsultModal(); closeMobileMenu();" class="mt-3 w-full py-3.5 border border-espresso text-espresso text-[11px] uppercase tracking-[0.2em] hover:bg-espresso hover:text-linen transition-colors">
+          Konsultasi Gratis
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. FULL-SCREEN HERO SLIDER (VOLENDAM STYLE) ==================== -->
+  <section id="home" class="relative w-full h-screen min-h-[660px] bg-obsidian overflow-hidden">
+    <!-- Slide 1 -->
+    <div class="hero-slide active">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85"
+           alt="Warm luxury living space"
+           onerror="this.src='https://placehold.co/2000x1200/1c1917/faf8f5?text=Atelier+Vera'"
+           class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/35"></div>
+      <div class="absolute inset-0 max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col justify-end pb-20 md:pb-24">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-[#E6D9C6] mb-4 font-light">Interior Architecture · Curated Living</span>
+        <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light text-white leading-[1.03] max-w-4xl mb-6">
+          Spaces That <span class="italic font-normal">Elevate</span><br />Your Life.
+        </h1>
+        <p class="text-white/85 text-sm md:text-[15px] font-light leading-relaxed max-w-xl mb-10">
+          Desain yang matang, pengerjaan presisi. Menghadirkan hunian dan ruang komersial yang abadi, fungsional, dan personal.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <button onclick="openConsultModal()" class="px-8 py-3.5 border border-white text-white text-[11px] uppercase tracking-[0.2em] rounded-none hover:bg-linen hover:text-espresso transition-all duration-300">
+            Konsultasi Gratis
+          </button>
+          <a href="#projects" class="px-8 py-3.5 bg-white/10 backdrop-blur-sm border border-white/40 text-white text-[11px] uppercase tracking-[0.2em] rounded-none hover:bg-bronze hover:border-bronze transition-all duration-300">
+            Lihat Portofolio
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero-slide">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85"
+           alt="Minimalist architectural interior"
+           onerror="this.src='https://placehold.co/2000x1200/1c1917/faf8f5?text=Design+with+Intention'"
+           class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/35"></div>
+      <div class="absolute inset-0 max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col justify-end pb-20 md:pb-24">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-[#E6D9C6] mb-4 font-light">Our Philosophy · Bespoke Details</span>
+        <h2 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light text-white leading-[1.03] max-w-4xl mb-6">
+          Design with <span class="italic font-normal">Intention.</span>
+        </h2>
+        <p class="text-white/85 text-sm md:text-[15px] font-light leading-relaxed max-w-xl mb-10">
+          Setiap garis, tekstur, dan pencahayaan dirancang khusus mengikuti gaya hidup dan karakter penghuni Anda.
+        </p>
+        <div>
+          <a href="#projects" class="inline-block px-8 py-3.5 border border-white text-white text-[11px] uppercase tracking-[0.2em] rounded-none hover:bg-linen hover:text-espresso transition-all duration-300">
+            Jelajahi Proyek
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hero-slide">
+      <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=2000&q=85"
+           alt="Serene bedroom sanctuary"
+           onerror="this.src='https://placehold.co/2000x1200/1c1917/faf8f5?text=Built+with+Precision'"
+           class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/35"></div>
+      <div class="absolute inset-0 max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col justify-end pb-20 md:pb-24">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-[#E6D9C6] mb-4 font-light">Craftsmanship · Materiality</span>
+        <h2 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light text-white leading-[1.03] max-w-4xl mb-6">
+          Built with <span class="italic font-normal">Precision.</span>
+        </h2>
+        <p class="text-white/85 text-sm md:text-[15px] font-light leading-relaxed max-w-xl mb-10">
+          Dari konsep awal, estimasi anggaran transparan, hingga eksekusi workshop sendiri yang rapi dan bergaransi.
+        </p>
+        <div>
+          <a href="#process" class="inline-block px-8 py-3.5 border border-white text-white text-[11px] uppercase tracking-[0.2em] rounded-none hover:bg-linen hover:text-espresso transition-all duration-300">
+            Lihat Proses Kerja
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide Controls -->
+    <div class="absolute bottom-8 md:bottom-12 right-6 md:right-12 z-20 flex items-center space-x-6 text-white">
+      <div class="flex items-center space-x-4">
+        <span id="slideCounter" class="text-[11px] tracking-[0.22em] font-light tabular-nums">01 / 03</span>
+        <div class="w-16 sm:w-24 h-[1px] bg-white/30 relative overflow-hidden">
+          <div id="slideProgressBar" class="absolute left-0 top-0 h-full bg-white progress-active"></div>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button id="prevSlideBtn" aria-label="Slide Sebelumnya" class="w-10 h-10 border border-white/35 flex items-center justify-center rounded-none hover:bg-white hover:text-espresso transition-colors duration-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24"><path stroke-linecap="square" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <button id="nextSlideBtn" aria-label="Slide Berikutnya" class="w-10 h-10 border border-white/35 flex items-center justify-center rounded-none hover:bg-white hover:text-espresso transition-colors duration-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24"><path stroke-linecap="square" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ABOUT PREVIEW ==================== -->
+  <section id="about" class="py-24 md:py-32 max-w-[1400px] mx-auto px-6 md:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+      <div class="lg:col-span-6 reveal">
+        <span class="block text-[11px] uppercase tracking-[0.25em] text-bronze mb-4">About Atelier Vera</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-espresso leading-[1.08] mb-7">
+          More Than Interiors.<br />
+          <span class="italic font-normal">We Create Better Living.</span>
+        </h2>
+        <div class="w-14 h-[1px] bg-bronze mb-7"></div>
+        <p class="text-muted text-sm md:text-[15px] leading-[1.85] max-w-lg mb-8 font-light">
+          Kami memadukan kepekaan estetika editorial, perencanaan tata ruang yang fungsional, serta transparansi biaya agar setiap proses renovasi atau pembangunan terasa tenang, terukur, dan menghasilkan ruang yang benar-benar terasa milik Anda.
+        </p>
+        <div class="grid grid-cols-3 gap-6 border-t border-hairline pt-7 max-w-lg">
+          <div>
+            <div class="font-serif text-3xl text-espresso">60+</div>
+            <div class="text-[10px] uppercase tracking-[0.18em] text-muted mt-1">Proyek Selesai</div>
+          </div>
+          <div>
+            <div class="font-serif text-3xl text-espresso">6 Thn</div>
+            <div class="text-[10px] uppercase tracking-[0.18em] text-muted mt-1">Pengalaman</div>
+          </div>
+          <div>
+            <div class="font-serif text-3xl text-espresso">100%</div>
+            <div class="text-[10px] uppercase tracking-[0.18em] text-muted mt-1">RAB Transparan</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 reveal" style="transition-delay: 120ms;">
+        <div class="relative">
+          <div class="aspect-[4/5] w-full max-w-md ml-auto overflow-hidden bg-stone border border-hairline">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85"
+                 alt="Atelier Vera Interior Detail"
+                 class="w-full h-full object-cover" />
+          </div>
+          <div class="mt-6 lg:mt-0 lg:absolute lg:bottom-8 lg:left-0 bg-linen border border-hairline p-7 max-w-xs">
+            <div class="font-serif text-4xl font-light text-espresso leading-none mb-2">EST. 2020</div>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-bronze mb-2">Bogor · Jakarta · Bandung · Bali</p>
+            <p class="text-xs text-muted leading-relaxed font-light">
+              “Proporsi yang tepat dan material yang jujur menciptakan ketenangan jangka panjang.”
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SMART PROJECT FILTER & COST ESTIMATOR (RUMAHTINGGAL.ID STYLE) ==================== -->
+  <section id="projects" class="py-24 md:py-32 bg-stone border-y border-hairline">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 reveal">
+        <div>
+          <span class="block text-[11px] uppercase tracking-[0.25em] text-bronze mb-3">Featured Projects & Estimator</span>
+          <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-light text-espresso">
+            Real Spaces, <span class="italic font-normal">Real Stories</span>
+          </h2>
+        </div>
+        <p class="text-muted text-sm font-light max-w-md mt-4 lg:mt-0 leading-relaxed">
+          Saring portofolio berdasarkan kategori, gaya desain, dan luas area untuk melihat estimasi biaya konstruksi & interior secara langsung.
+        </p>
+      </div>
+
+      <!-- Interactive Filter Bar -->
+      <div class="bg-linen border border-hairline p-6 md:p-8 mb-14 reveal">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 items-end">
+          <!-- Category Dropdown -->
+          <div class="lg:col-span-3">
+            <label for="filterCategory" class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-2">Kategori Proyek</label>
+            <select id="filterCategory" class="w-full bg-transparent border-b border-espresso/30 py-2.5 text-sm text-espresso focus:outline-none focus:border-bronze rounded-none">
+              <option value="All">All Categories</option>
+              <option value="Residential">Residential</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Villa">Villa</option>
+            </select>
+          </div>
+
+          <!-- Design Style Dropdown -->
+          <div class="lg:col-span-3">
+            <label for="filterStyle" class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-2">Gaya Desain</label>
+            <select id="filterStyle" class="w-full bg-transparent border-b border-espresso/30 py-2.5 text-sm text-espresso focus:outline-none focus:border-bronze rounded-none">
+              <option value="All">All Styles</option>
+              <option value="Warm Minimalist">Warm Minimalist</option>
+              <option value="Modern Tropical">Modern Tropical</option>
+              <option value="Japandi">Japandi</option>
+              <option value="Contemporary">Contemporary</option>
+            </select>
+          </div>
+
+          <!-- Maximum Area Range Slider -->
+          <div class="lg:col-span-4">
+            <div class="flex justify-between items-baseline mb-3">
+              <label for="filterArea" class="text-[10px] uppercase tracking-[0.2em] text-muted">Luas Area Maksimal</label>
+              <span id="areaValueLabel" class="font-serif text-xl text-espresso font-medium">300 m²</span>
+            </div>
+            <input type="range" id="filterArea" min="40" max="300" step="10" value="300" class="editorial-range" />
+            <div class="flex justify-between text-[10px] text-muted mt-2">
+              <span>40 m²</span>
+              <span>170 m²</span>
+              <span>300 m²</span>
+            </div>
+          </div>
+
+          <!-- Reset Action -->
+          <div class="lg:col-span-2 flex lg:justify-end">
+            <button id="resetFilterBtn" class="w-full lg:w-auto px-5 py-2.5 border border-espresso text-[10px] uppercase tracking-[0.2em] text-espresso hover:bg-espresso hover:text-linen transition-colors">
+              Reset Filter
+            </button>
+          </div>
+        </div>
+
+        <!-- Results Counter -->
+        <div class="mt-6 pt-5 border-t border-hairline flex flex-wrap justify-between items-center text-[11px] uppercase tracking-[0.18em] text-muted gap-3">
+          <span id="resultCount">Menampilkan 6 proyek</span>
+          <span class="text-bronze">Estimasi sudah termasuk desain & produksi furnitur custom</span>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 6-STEP WORKING PROCESS (ARTE LIVING STYLE) ==================== -->
+  <section id="process" class="py-24 md:py-32 max-w-[1400px] mx-auto px-6 md:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-4 reveal">
+        <span class="block text-[11px] uppercase tracking-[0.25em] text-bronze mb-4">Our Process</span>
+        <h2 class="font-serif text-4xl md:text-5xl font-light text-espresso leading-[1.1] mb-6">
+          6 Langkah Menuju<br /><span class="italic font-normal">Ruang Impian</span>
+        </h2>
+        <p class="text-sm text-muted font-light leading-relaxed max-w-xs mb-8">
+          Alur kerja terstruktur dari diskusi pertama hingga serah terima kunci untuk memastikan kualitas dan ketepatan waktu.
+        </p>
+        <button onclick="openConsultModal()" class="px-7 py-3.5 border border-espresso text-[11px] uppercase tracking-[0.2em] text-espresso hover:bg-espresso hover:text-linen transition-colors">
+          Mulai Konsultasi
+        </button>
+      </div>
+
+      <div class="lg:col-span-8 border-t border-espresso/25 reveal" style="transition-delay: 100ms;">
+        <div class="grid grid-cols-1 sm:grid-cols-2 border-b border-hairline divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+          <div class="py-8 sm:pr-8">
+            <span class="font-serif text-2xl italic text-bronze block mb-2">01</span>
+            <h3 class="font-serif text-2xl text-espresso mb-2">Konsultasi</h3>
+            <p class="text-sm text-muted font-light leading-relaxed">Mendengarkan kebutuhan ruang, gaya hidup, referensi estetika, dan kisaran anggaran awal Anda.</p>
+          </div>
+          <div class="py-8 sm:pl-8">
+            <span class="font-serif text-2xl italic text-bronze block mb-2">02</span>
+            <h3 class="font-serif text-2xl text-espresso mb-2">Survey Lokasi</h3>
+            <p class="text-sm text-muted font-light leading-relaxed">Pengukuran presisi kondisi eksisting, studi cahaya alami, serta pengecekan titik mekanikal & elektrikal.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 border-b border-hairline divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+          <div class="py-8 sm:pr-8">
+            <span class="font-serif text-2xl italic text-bronze block mb-2">03</span>
+            <h3 class="font-serif text-2xl text-espresso mb-2">Konsep & Desain 3D</h3>
+            <p class="text-sm text-muted font-light leading-relaxed">Penyusunan denah 2D, moodboard material fisik, dan visualisasi 3D realistis agar Anda yakin sebelum eksekusi.</p>
+          </div>
+          <div class="py-8 sm:pl-8">
+            <span class="font-serif text-2xl italic text-bronze block mb-2">04</span>
+            <h3 class="font-serif text-2xl text-espresso mb-2">Presentasi & Revisi</h3>
+            <p class="text-sm text-muted font-light leading-relaxed">Sesi review bersama untuk menyempurnakan warna, tekstur, dan tata letak sesuai kenyamanan keluarga.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 border-b border-hairline divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+          <div class="py-8 sm:pr-8">
+            <span class="font-serif text-2xl italic text-bronze block mb-2">05</span>
+            <h3 class="font-serif text-2xl text-espresso mb-2">RAB & Penawaran</h3>
+            <p class="text-sm text-muted font-light leading-relaxed">Rincian anggaran transparan lengkap dengan spesifikasi material dan jadwal kerja yang disepakati.</p>
+          </div>
+          <div class="py-8 sm:pl-8">
+            <span class="font-serif text-2xl italic text-bronze block mb-2">06</span>
+            <h3 class="font-serif text-2xl text-espresso mb-2">Produksi & Serah Terima</h3>
+            <p class="text-sm text-muted font-light leading-relaxed">Pengerjaan di workshop sendiri dengan pengawasan ketat hingga ruang bersih, rapi, dan siap huni.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. WHY CHOOSE US (ARTE LIVING STYLE) ==================== -->
+  <section id="why-us" class="py-24 md:py-28 bg-obsidian text-linen">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-white/15 pb-10 mb-14 reveal">
+        <div>
+          <span class="block text-[11px] uppercase tracking-[0.25em] text-bronze mb-3">Why Choose Us</span>
+          <h2 class="font-serif text-4xl md:text-5xl font-light text-white">
+            Crafted with Care, <span class="italic font-normal">Built to Last.</span>
+          </h2>
+        </div>
+        <p class="text-white/65 text-sm font-light max-w-md mt-4 md:mt-0">
+          Komitmen kami adalah menghadirkan pengalaman desain dan bangun yang transparan, berkualitas tinggi, dan bebas stres.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 reveal">
+        <div class="border border-white/15 p-8 hover:border-bronze transition-colors duration-300">
+          <div class="font-serif text-3xl text-bronze italic mb-4">01</div>
+          <h3 class="font-serif text-2xl text-white mb-3">Free Konsultasi</h3>
+          <p class="text-xs text-white/65 leading-relaxed font-light">
+            Diskusi awal tanpa komitmen untuk memetakan potensi ruang, inspirasi gaya, dan estimasi anggaran Anda.
+          </p>
+        </div>
+        <div class="border border-white/15 p-8 hover:border-bronze transition-colors duration-300">
+          <div class="font-serif text-3xl text-bronze italic mb-4">02</div>
+          <h3 class="font-serif text-2xl text-white mb-3">Workshop Sendiri</h3>
+          <p class="text-xs text-white/65 leading-relaxed font-light">
+            Seluruh furnitur custom dikerjakan oleh tim pengrajin internal kami demi presisi sambungan dan finishing terbaik.
+          </p>
+        </div>
+        <div class="border border-white/15 p-8 hover:border-bronze transition-colors duration-300">
+          <div class="font-serif text-3xl text-bronze italic mb-4">03</div>
+          <h3 class="font-serif text-2xl text-white mb-3">Transparansi Biaya</h3>
+          <p class="text-xs text-white/65 leading-relaxed font-light">
+            RAB terperinci sejak awal sesuai spesifikasi material yang dipilih, tanpa biaya tersembunyi di tengah proyek.
+          </p>
+        </div>
+        <div class="border border-white/15 p-8 hover:border-bronze transition-colors duration-300">
+          <div class="font-serif text-3xl text-bronze italic mb-4">04</div>
+          <h3 class="font-serif text-2xl text-white mb-3">Garansi Pekerjaan</h3>
+          <p class="text-xs text-white/65 leading-relaxed font-light">
+            Jaminan pemeliharaan dan layanan purna jual resmi untuk memastikan kenyamanan ruang Anda jangka panjang.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. CLIENT TESTIMONIALS ==================== -->
+  <section class="py-24 md:py-32 max-w-[1400px] mx-auto px-6 md:px-12">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <span class="block text-[11px] uppercase tracking-[0.25em] text-bronze mb-3">Client Voices</span>
+      <h2 class="font-serif text-4xl md:text-5xl font-light text-espresso">
+        Kind Words & <span class="italic font-normal">Reflections</span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-hairline border-y border-hairline reveal">
+      <div class="py-10 md:py-12 md:px-9 flex flex-col justify-between">
+        <div>
+          <span class="font-serif text-6xl text-bronze/40 leading-none block mb-2">“</span>
+          <p class="font-serif italic text-xl md:text-2xl text-espresso font-light leading-relaxed mb-8">
+            Proporsi ruang dan pemilihan material kayu dari Atelier Vera membuat rumah kami terasa tenang seperti galeri seni, namun tetap sangat hangat untuk keluarga.
+          </p>
+        </div>
+        <div>
+          <div class="text-bronze text-xs tracking-[0.25em] mb-2">★★★★★</div>
+          <p class="text-xs uppercase tracking-[0.18em] text-espresso font-medium">Andra & Clara Wijaya</p>
+          <p class="text-[11px] text-muted mt-1">Dago Warm Residence · Bandung</p>
+        </div>
+      </div>
+
+      <div class="py-10 md:py-12 md:px-9 flex flex-col justify-between">
+        <div>
+          <span class="font-serif text-6xl text-bronze/40 leading-none block mb-2">“</span>
+          <p class="font-serif italic text-xl md:text-2xl text-espresso font-light leading-relaxed mb-8">
+            RAB yang diberikan sangat transparan dan hasil akhir di lapangan hampir 100% identik dengan visualisasi 3D yang dipresentasikan di awal.
+          </p>
+        </div>
+        <div>
+          <div class="text-bronze text-xs tracking-[0.25em] mb-2">★★★★★</div>
+          <p class="text-xs uppercase tracking-[0.18em] text-espresso font-medium">Reza Mahendra</p>
+          <p class="text-[11px] text-muted mt-1">Menteng Private Penthouse · Jakarta</p>
+        </div>
+      </div>
+
+      <div class="py-10 md:py-12 md:px-9 flex flex-col justify-between">
+        <div>
+          <span class="font-serif text-6xl text-bronze/40 leading-none block mb-2">“</span>
+          <p class="font-serif italic text-xl md:text-2xl text-espresso font-light leading-relaxed mb-8">
+            Atmosfer kedai kopi kami berhasil mencuri perhatian sejak hari pertama dibuka. Pencahayaan dan alur ruangnya dirancang sangat cerdas.
+          </p>
+        </div>
+        <div>
+          <div class="text-bronze text-xs tracking-[0.25em] mb-2">★★★★★</div>
+          <p class="text-xs uppercase tracking-[0.18em] text-espresso font-medium">Nadia Kusuma</p>
+          <p class="text-[11px] text-muted mt-1">Sora Coffee Atelier · Jakarta Selatan</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. FOOTER & FINAL CTA ==================== -->
+  <footer id="contact" class="bg-obsidian text-linen pt-24 pb-12">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+      <div class="text-center max-w-3xl mx-auto pb-20 border-b border-white/15 reveal">
+        <span class="block text-[11px] uppercase tracking-[0.28em] text-bronze mb-4">Begin a Conversation</span>
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-7xl font-light text-white leading-[1.06] mb-10">
+          Ready to Transform<br /><span class="italic font-normal">Your Space?</span>
+        </h2>
+        <button onclick="openConsultModal()" class="px-10 py-4 border border-white/60 text-white text-[11px] uppercase tracking-[0.22em] rounded-none hover:bg-bronze hover:border-bronze transition-all duration-300">
+          Konsultasi Gratis →
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 py-14 text-xs font-light">
+        <div class="md:col-span-5">
+          <div class="font-serif text-2xl tracking-[0.2em] uppercase text-white mb-4">Atelier Vera</div>
+          <p class="text-white/60 leading-relaxed max-w-sm">
+            Studio desain interior dan arsitektur yang merancang hunian serta ruang komersial bernilai abadi di seluruh Indonesia.
+          </p>
+        </div>
+        <div class="md:col-span-3 space-y-2 text-white/70">
+          <h4 class="text-[10px] uppercase tracking-[0.22em] text-bronze mb-3">Studio & Workshop</h4>
+          <p>Jl. Ciumbuleuit No. 48, Bandung</p>
+          <p>Senin – Sabtu, 09.00 – 17.00 WIB</p>
+        </div>
+        <div class="md:col-span-2 space-y-2 text-white/70">
+          <h4 class="text-[10px] uppercase tracking-[0.22em] text-bronze mb-3">Kontak</h4>
+          <p>+62 812-3456-7890</p>
+          <p>halo@ateliervera.id</p>
+        </div>
+        <div class="md:col-span-2 space-y-2 text-white/70">
+          <h4 class="text-[10px] uppercase tracking-[0.22em] text-bronze mb-3">Ikuti</h4>
+          <p><a href="#" class="hover:text-white transition-colors">Instagram</a></p>
+          <p><a href="#" class="hover:text-white transition-colors">Pinterest</a></p>
+          <p><a href="#" class="hover:text-white transition-colors">LinkedIn</a></p>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-[10px] uppercase tracking-[0.25em] text-white/45 gap-4">
+        <p>© 2026 Atelier Vera. All Rights Reserved.</p>
+        <p>Timeless · Intentional · Precise</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP CONCIERGE ==================== -->
+  <a href="https://wa.me/6281234567890?text=Halo%20Atelier%20Vera,%20saya%20ingin%20konsultasi%20desain%20interior."
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Chat WhatsApp Atelier Vera"
+     class="fixed bottom-6 right-6 z-40 flex items-center gap-3 bg-espresso text-linen border border-white/20 px-5 py-3.5 shadow-2xl hover:bg-bronze hover:border-bronze transition-all duration-300">
+    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.21c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+    <span class="text-[11px] uppercase tracking-[0.2em] font-light">WhatsApp</span>
+  </a>
+
+  <!-- ==================== CASE STUDY MODAL ==================== -->
+  <div id="projectModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-end bg-black/65 backdrop-blur-sm" onclick="closeProjectModal(event)">
+    <div class="modal-panel w-full max-w-4xl h-full bg-linen text-espresso overflow-y-auto relative border-l border-hairline" onclick="event.stopPropagation()">
+      <div class="sticky top-0 z-20 bg-linen/95 backdrop-blur-md border-b border-hairline px-6 md:px-10 h-16 flex items-center justify-between">
+        <span class="text-[11px] uppercase tracking-[0.22em] text-muted">Case Study</span>
+        <button onclick="forceCloseProjectModal()" class="flex items-center space-x-2 text-[11px] uppercase tracking-[0.2em] text-espresso hover:text-bronze transition-colors">
+          <span>Close</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24"><path stroke-linecap="square" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div id="projectModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CONSULTATION MODAL ==================== -->
+  <div id="consultModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm" onclick="closeConsultModal(event)">
+    <div class="modal-panel w-full max-w-xl bg-linen text-espresso border border-hairline p-8 sm:p-12 relative" onclick="event.stopPropagation()">
+      <button onclick="forceCloseConsultModal()" aria-label="Tutup" class="absolute top-6 right-6 text-muted hover:text-espresso transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24"><path stroke-linecap="square" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+
+      <span class="block text-[11px] uppercase tracking-[0.25em] text-bronze mb-2">Konsultasi Gratis</span>
+      <h3 class="font-serif text-3xl sm:text-4xl font-light text-espresso mb-2">Ceritakan Ruang Anda</h3>
+      <p class="text-xs text-muted font-light leading-relaxed mb-8">
+        Lengkapi informasi singkat berikut untuk menjadwalkan diskusi awal dan estimasi anggaran bersama tim Atelier Vera.
+      </p>
+
+      <form id="consultForm" class="space-y-6">
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-1">Nama Lengkap</label>
+          <input type="text" required placeholder="Nama Anda" class="w-full py-2.5 bg-transparent border-b border-espresso/30 text-sm focus:outline-none focus:border-bronze rounded-none placeholder:text-muted/40" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-1">Nomor WhatsApp</label>
+            <input type="tel" required placeholder="+62 812..." class="w-full py-2.5 bg-transparent border-b border-espresso/30 text-sm focus:outline-none focus:border-bronze rounded-none placeholder:text-muted/40" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-1">Tipe Proyek</label>
+            <select class="w-full py-2.5 bg-transparent border-b border-espresso/30 text-sm focus:outline-none focus:border-bronze rounded-none">
+              <option>Residential / Rumah</option>
+              <option>Apartment / Penthouse</option>
+              <option>Commercial / Cafe</option>
+              <option>Private Villa</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-1">Lokasi & Perkiraan Luas (m²)</label>
+          <input type="text" required placeholder="Contoh: Bogor, 120 m²" class="w-full py-2.5 bg-transparent border-b border-espresso/30 text-sm focus:outline-none focus:border-bronze rounded-none placeholder:text-muted/40" />
+        </div>
+        <button type="submit" class="w-full py-4 bg-espresso text-linen text-[11px] uppercase tracking-[0.22em] rounded-none hover:bg-bronze transition-colors duration-300">
+          Kirim Permintaan Konsultasi
+        </button>
+      </form>
+
+      <div id="consultSuccess" class="hidden py-10 text-center">
+        <div class="w-12 h-12 mx-auto mb-5 border border-bronze flex items-center justify-center text-bronze font-serif text-2xl">✓</div>
+        <h4 class="font-serif text-3xl text-espresso mb-2">Terima Kasih</h4>
+        <p class="text-xs text-muted leading-relaxed max-w-sm mx-auto mb-6">
+          Permintaan konsultasi Anda telah kami terima. Tim Atelier Vera akan menghubungi Anda melalui WhatsApp dalam waktu 1×24 jam kerja.
+        </p>
+        <button onclick="forceCloseConsultModal()" class="px-8 py-3 border border-espresso text-[11px] uppercase tracking-[0.2em] hover:bg-espresso hover:text-linen transition-colors">
+          Kembali ke Portofolio
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ---------- 1. Projects Dataset (with Area, Style & Cost Estimator) ----------
+    const projects = [
+      {
+        id: 1,
+        title: 'Rumah Kencana',
+        category: 'Residential',
+        style: 'Japandi',
+        location: 'Bandung Selatan',
+        area: 72,
+        year: '2026',
+        cost: 'Rp 185 Juta',
+        scope: 'Interior Design, 3D & Build',
+        image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85',
+        brief: 'Klien menginginkan ruang keluarga dan ruang makan yang terasa lega di atas lahan terbatas, sekaligus memiliki penyimpanan tersembunyi agar rumah tetap rapi untuk anak kecil.',
+        solution: 'Kami menghilangkan sekat masif dan menggantinya dengan furnitur built-in kayu ek terang. Permainan pencahayaan hangat 3000K dan tekstur plester lembut menciptakan kesan ruang dua kali lebih luas.',
+        palette: [
+          { name: 'White Oak', hex: '#C7AF91' },
+          { name: 'Linen Plaster', hex: '#F1EDE6' },
+          { name: 'Warm Stone', hex: '#CFC7BA' },
+          { name: 'Charcoal', hex: '#2B2825' }
+        ]
+      },
+      {
+        id: 2,
+        title: 'Dago Warm Residence',
+        category: 'Residential',
+        style: 'Warm Minimalist',
+        location: 'Bandung',
+        area: 180,
+        year: '2026',
+        cost: 'Rp 450 Juta',
+        scope: 'Full Interior & Supervision',
+        image: 'https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1200&q=85',
+        brief: 'Merancang ulang hunian keluarga di kawasan sejuk Dago dengan memprioritaskan aliran cahaya alami dan suasana ruang komunal yang intim.',
+        solution: 'Paduan lantai travertine matte, panel kayu walnut hangat, dan bukaan kaca tinggi berhasil menyatukan kehangatan interior dengan taman belakang.',
+        palette: [
+          { name: 'Travertine', hex: '#E3DDD3' },
+          { name: 'Walnut', hex: '#6E523E' },
+          { name: 'Soft Clay', hex: '#C8B9A6' },
+          { name: 'Espresso', hex: '#1C1917' }
+        ]
+      },
+      {
+        id: 3,
+        title: 'Uluwatu Limestone Villa',
+        category: 'Villa',
+        style: 'Modern Tropical',
+        location: 'Ubud, Bali',
+        area: 260,
+        year: '2025',
+        cost: 'Rp 780 Juta',
+        scope: 'Architectural Interior & Build',
+        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
+        brief: 'Vila privat yang merespons iklim tropis dengan estetika wabi-sabi yang tenang, sirkulasi udara silang optimal, dan material yang menua indah.',
+        solution: 'Menggunakan batu kapur lokal, plesteran limewash tangan, serta furnitur jati solid buatan pengrajin lokal yang menyatu dengan lanskap alam.',
+        palette: [
+          { name: 'Limestone', hex: '#D8D1C5' },
+          { name: 'Raw Teak', hex: '#8F6B4A' },
+          { name: 'Olive Mist', hex: '#8A8978' },
+          { name: 'Chalk White', hex: '#F7F5F0' }
+        ]
+      },
+      {
+        id: 4,
+        title: 'Sora Coffee Atelier',
+        category: 'Commercial',
+        style: 'Contemporary',
+        location: 'Jakarta Selatan',
+        area: 95,
+        year: '2026',
+        cost: 'Rp 290 Juta',
+        scope: 'Commercial Design & Build',
+        image: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=85',
+        brief: 'Menciptakan kedai kopi specialty bergaya galeri editorial yang nyaman untuk bekerja namun tetap ikonik dan berkarakter.',
+        solution: 'Meja bar monolitik dari beton ekspos menjadi titik fokus utama, dikelilingi bangku kayu minimalis dan tirai linen tipis untuk melembutkan cahaya sore.',
+        palette: [
+          { name: 'Exposed Concrete', hex: '#9A9690' },
+          { name: 'Espresso Stain', hex: '#3A2E25' },
+          { name: 'Brushed Bronze', hex: '#8C7355' },
+          { name: 'Alabaster', hex: '#F2EFE9' }
+        ]
+      },
+      {
+        id: 5,
+        title: 'Compact Urban Studio',
+        category: 'Residential',
+        style: 'Warm Minimalist',
+        location: 'Bogor',
+        area: 45,
+        year: '2025',
+        cost: 'Rp 120 Juta',
+        scope: 'Interior Design & Custom Furniture',
+        image: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=85',
+        brief: 'Mengoptimalkan unit apartemen studio agar memiliki area tidur privat, ruang kerja nyaman, dan dapur yang tetap estetik.',
+        solution: 'Penerapan partisi kisi kayu ringan, lemari dinding penuh hingga plafon, dan palet warna monokrom hangat yang menjaga ketenangan visual.',
+        palette: [
+          { name: 'Sandstone', hex: '#DDD5C7' },
+          { name: 'Warm Gray', hex: '#A59E94' },
+          { name: 'Oak Veneer', hex: '#B89A78' },
+          { name: 'Off White', hex: '#FAF8F5' }
+        ]
+      },
+      {
+        id: 6,
+        title: 'Sentul Tropical Pavilion',
+        category: 'Villa',
+        style: 'Modern Tropical',
+        location: 'Sentul, Bogor',
+        area: 210,
+        year: '2026',
+        cost: 'Rp 620 Juta',
+        scope: 'Design & Build',
+        image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
+        brief: 'Rumah peristirahatan akhir pekan yang memaksimalkan pemandangan perbukitan hijau dengan ruang berkumpul semi-outdoor.',
+        solution: 'Struktur bukaan lebar tanpa kolom sudut dipadukan dengan batu andesit lokal, kayu bengkirai, dan pencahayaan taman yang dramatis di malam hari.',
+        palette: [
+          { name: 'Andesite', hex: '#5D5B58' },
+          { name: 'Natural Teak', hex: '#9A724F' },
+          { name: 'Sage Earth', hex: '#7A8072' },
+          { name: 'Linen', hex: '#F3F0EA' }
+        ]
+      }
+    ];
+
+    // ---------- 2. Smart Filter & Render Logic ----------
+    const filterCategory = document.getElementById('filterCategory');
+    const filterStyle = document.getElementById('filterStyle');
+    const filterArea = document.getElementById('filterArea');
+    const areaValueLabel = document.getElementById('areaValueLabel');
+    const resetFilterBtn = document.getElementById('resetFilterBtn');
+    const projectsGrid = document.getElementById('projectsGrid');
+    const resultCount = document.getElementById('resultCount');
+
+    function renderProjects() {
+      const cat = filterCategory.value;
+      const sty = filterStyle.value;
+      const maxArea = parseInt(filterArea.value, 10);
+
+      areaValueLabel.textContent = `${maxArea} m²`;
+
+      const filtered = projects.filter(p => {
+        const matchCat = cat === 'All' || p.category === cat;
+        const matchStyle = sty === 'All' || p.style === sty;
+        const matchArea = p.area <= maxArea;
+        return matchCat && matchStyle && matchArea;
+      });
+
+      resultCount.textContent = `Menampilkan ${filtered.length} proyek`;
+
+      if (filtered.length === 0) {
+        projectsGrid.innerHTML = `
+          <div class="col-span-full py-16 text-center border border-hairline bg-linen">
+            <p class="font-serif text-2xl text-espresso mb-2">Belum ada proyek yang sesuai filter</p>
+            <p class="text-xs text-muted mb-6">Coba perbesar batas luas area atau pilih "All Styles".</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 border border-espresso text-[10px] uppercase tracking-[0.2em] hover:bg-espresso hover:text-linen transition-colors">
+              Tampilkan Semua Proyek
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      projectsGrid.innerHTML = filtered.map(p => `
+        <article onclick="openProjectModal(${p.id})" class="group cursor-pointer bg-linen border border-hairline hover:border-bronze transition-colors duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-stone">
+              <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+              <div class="absolute top-4 left-4 bg-linen/95 backdrop-blur-sm px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-espresso border border-hairline">
+                ${p.style}
+              </div>
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-end p-5">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-white opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  Lihat Studi Kasus →
+                </span>
+              </div>
+            </div>
+            <div class="p-6 pb-4">
+              <div class="flex justify-between items-baseline mb-1">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-bronze">${p.category}</span>
+                <span class="text-[10px] uppercase tracking-[0.18em] text-muted">${p.year}</span>
+              </div>
+              <h3 class="font-serif text-2xl text-espresso group-hover:text-bronze transition-colors mb-2">${p.title}</h3>
+              <p class="text-xs text-muted font-light">${p.location} · Luas ${p.area} m²</p>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-hairline flex justify-between items-center bg-stone/40">
+            <span class="text-[10px] uppercase tracking-[0.16em] text-muted">Estimasi Biaya</span>
+            <span class="font-serif text-xl text-espresso font-medium">${p.cost}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function resetFilters() {
+      filterCategory.value = 'All';
+      filterStyle.value = 'All';
+      filterArea.value = '300';
+      renderProjects();
+    }
+
+    filterCategory.addEventListener('change', renderProjects);
+    filterStyle.addEventListener('change', renderProjects);
+    filterArea.addEventListener('input', renderProjects);
+    resetFilterBtn.addEventListener('click', resetFilters);
+    renderProjects();
+
+    // ---------- 3. Case Study Modal ----------
+    const projectModal = document.getElementById('projectModal');
+    const projectModalContent = document.getElementById('projectModalContent');
+
+    function openProjectModal(id) {
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
+
+      projectModalContent.innerHTML = `
+        <div class="aspect-[16/10] w-full bg-stone overflow-hidden">
+          <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6 sm:p-10 md:p-12">
+          <div class="flex flex-wrap items-center gap-3 mb-2">
+            <span class="text-[11px] uppercase tracking-[0.22em] text-bronze">${p.category}</span>
+            <span class="text-hairline">|</span>
+            <span class="text-[11px] uppercase tracking-[0.22em] text-muted">${p.style}</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl font-light text-espresso mb-8">${p.title}</h2>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 border-y border-hairline py-5 gap-6 mb-10 text-xs">
+            <div>
+              <span class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-1">Lokasi</span>
+              <span class="text-espresso font-medium">${p.location}</span>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-1">Luas Area</span>
+              <span class="text-espresso font-medium">${p.area} m²</span>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-1">Estimasi Biaya</span>
+              <span class="text-espresso font-medium">${p.cost}</span>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-1">Lingkup Kerja</span>
+              <span class="text-espresso font-medium">${p.scope}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-10">
+            <div>
+              <h3 class="text-[11px] uppercase tracking-[0.22em] text-bronze mb-3">Brief & Tantangan</h3>
+              <p class="text-sm text-muted font-light leading-[1.85]">${p.brief}</p>
+            </div>
+            <div>
+              <h3 class="text-[11px] uppercase tracking-[0.22em] text-bronze mb-3">Solusi Desain</h3>
+              <p class="text-sm text-espresso font-light leading-[1.85]">${p.solution}</p>
+            </div>
+          </div>
+
+          <div class="mb-10">
+            <h3 class="text-[11px] uppercase tracking-[0.22em] text-muted mb-4">Material Palette</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              ${p.palette.map(m => `
+                <div class="border border-hairline p-2 bg-white">
+                  <div class="h-12 w-full mb-2" style="background-color:${m.hex};"></div>
+                  <span class="block text-[10px] uppercase tracking-[0.15em] text-espresso">${m.name}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-hairline flex flex-wrap justify-between items-center gap-4">
+            <span class="text-xs text-muted">Tertarik dengan konsep & estimasi serupa?</span>
+            <button onclick="forceCloseProjectModal(); openConsultModal();" class="px-8 py-3.5 bg-espresso text-linen text-[11px] uppercase tracking-[0.2em] hover:bg-bronze transition-colors">
+              Konsultasi Proyek Ini →
+            </button>
+          </div>
+        </div>
+      `;
+
+      projectModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function forceCloseProjectModal() {
+      projectModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function closeProjectModal(e) {
+      if (e.target === projectModal) forceCloseProjectModal();
+    }
+
+    // ---------- 4. Consultation Modal ----------
+    const consultModal = document.getElementById('consultModal');
+    const consultForm = document.getElementById('consultForm');
+    const consultSuccess = document.getElementById('consultSuccess');
+
+    function openConsultModal() {
+      consultForm.classList.remove('hidden');
+      consultSuccess.classList.add('hidden');
+      consultModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function forceCloseConsultModal() {
+      consultModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function closeConsultModal(e) {
+      if (e.target === consultModal) forceCloseConsultModal();
+    }
+
+    consultForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      consultForm.classList.add('hidden');
+      consultSuccess.classList.remove('hidden');
+      consultForm.reset();
+    });
+
+    // ---------- 5. Hero Slider ----------
+    const slides = document.querySelectorAll('.hero-slide');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('slideProgressBar');
+    let currentIndex = 0;
+    let autoSlideTimer;
+
+    function resetProgressBar() {
+      progressBar.classList.remove('progress-active');
+      void progressBar.offsetWidth;
+      progressBar.classList.add('progress-active');
+    }
+
+    function goToSlide(index) {
+      slides[currentIndex].classList.remove('active');
+      currentIndex = (index + slides.length) % slides.length;
+      slides[currentIndex].classList.add('active');
+      slideCounter.textContent = `0${currentIndex + 1} / 0${slides.length}`;
+      resetProgressBar();
+    }
+
+    function startSlider() {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = setInterval(() => goToSlide(currentIndex + 1), 6500);
+    }
+
+    document.getElementById('nextSlideBtn').addEventListener('click', () => {
+      goToSlide(currentIndex + 1);
+      startSlider();
+    });
+    document.getElementById('prevSlideBtn').addEventListener('click', () => {
+      goToSlide(currentIndex - 1);
+      startSlider();
+    });
+    startSlider();
+
+    // ---------- 6. Sticky Navbar Scroll Transition ----------
+    const navbar = document.getElementById('navbar');
+    function updateNavbar() {
+      if (window.scrollY > 60) {
+        navbar.classList.remove('text-white', 'border-transparent');
+        navbar.classList.add('bg-linen/95', 'backdrop-blur-md', 'text-espresso', 'border-hairline');
+      } else {
+        navbar.classList.add('text-white', 'border-transparent');
+        navbar.classList.remove('bg-linen/95', 'backdrop-blur-md', 'text-espresso', 'border-hairline');
+      }
+    }
+    window.addEventListener('scroll', updateNavbar);
+    updateNavbar();
+
+    // ---------- 7. Mobile Menu Toggle ----------
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    function closeMobileMenu() {
+      mobileDrawer.classList.add('hidden');
+    }
+    mobileToggle.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // ---------- 8. Smooth Scroll Reveal ----------
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
